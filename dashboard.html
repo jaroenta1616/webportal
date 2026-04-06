@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>หน้าหลัก — สมาคมปึงเถ่ากงม่าขอนแก่น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Noto+Serif+Thai:wght@300;400;500&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="theme.css"/>
+<style>
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.stat-card{
+  background:var(--white);border:1px solid rgba(211,160,170,0.2);border-radius:14px;
+  padding:18px 20px;box-shadow:var(--shadow-sm);
+  animation:fadeUp 0.5s ease both;
+}
+.stat-card:nth-child(1){animation-delay:.05s}
+.stat-card:nth-child(2){animation-delay:.1s}
+.stat-card:nth-child(3){animation-delay:.15s}
+.stat-card:nth-child(4){animation-delay:.2s}
+.stat-label{font-size:11px;color:var(--text-soft);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;}
+.stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:500;color:var(--text-dark);line-height:1;}
+.stat-sub{font-size:11px;color:var(--text-soft);margin-top:4px;}
+
+.portal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.pcard{
+  background:var(--white);border:1px solid rgba(211,160,170,0.2);border-radius:16px;padding:20px;
+  cursor:pointer;box-shadow:var(--shadow-sm);transition:transform 0.2s,box-shadow 0.2s;
+  text-decoration:none;display:block;animation:fadeUp 0.5s ease both;
+}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.pcard-icon{
+  width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:12px;
+}
+.pcard-icon svg{width:18px;height:18px;}
+.pcard h3{font-family:'Noto Serif Thai',serif;font-size:14px;font-weight:500;color:var(--text-dark);margin-bottom:5px;}
+.pcard p{font-size:12px;color:var(--text-mid);line-height:1.7;margin-bottom:10px;}
+
+.two-col{display:grid;grid-template-columns:1.2fr 0.8fr;gap:12px;}
+
+.news-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--rose-50);align-items:flex-start;cursor:pointer;transition:padding-left .15s;}
+.news-item:last-child{border-bottom:none;}
+.news-item:hover{padding-left:4px;}
+.news-dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.news-title{font-size:13px;color:var(--text-dark);line-height:1.5;}
+.news-date{font-size:11px;color:var(--text-soft);margin-top:2px;}
+
+.quick-links{display:flex;flex-direction:column;gap:6px;}
+.qlink{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 14px;
+  background:var(--rose-50);border:1px solid var(--rose-100);border-radius:10px;
+  text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.qlink:hover{background:var(--rose-100);border-color:var(--rose-200);}
+.qlink-left{display:flex;align-items:center;gap:10px;}
+.qlink-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.qlink span{font-size:13px;color:var(--text-dark);}
+.qlink-arr{font-size:12px;color:var(--text-soft);}
+
+@media(max-width:900px){
+  .stats-row,.portal-grid{grid-template-columns:1fr 1fr;}
+  .two-col{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .stats-row,.portal-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <a class="brand" href="landing_pungthao.html">
+      <div class="logo-ring"><img src="logo.svg" alt="โลโก้สมาคม"/></div>
+      <div class="brand-text">
+        <div class="name">สมาคมปึงเถ่ากงม่าขอนแก่น</div>
+        <div class="sub">ระบบสารสนเทศภายในสมาคม</div>
+      </div>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-link active" href="dashboard.html">หน้าหลัก</a>
+      <a class="nav-link" href="documents.html">เอกสาร</a>
+      <a class="nav-link" href="members.html">สมาชิก</a>
+      <a class="nav-link" href="building.html">อาคาร</a>
+      <a class="nav-link" href="news.html">ข่าวสาร</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="user-chip">
+        <div class="user-avatar">กม</div>
+        <span>กรรมการสมาคม</span>
+      </div>
+      <a class="btn-topbar-logout" href="landing_pungthao.html">ออกจากระบบ</a>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="eyebrow">Portal ภายใน</div>
+    <h1>ยินดีต้อนรับสู่ระบบสมาคม</h1>
+    <p>ศูนย์กลางข้อมูลสำคัญของสมาคมปึงเถ่ากงม่าขอนแก่น</p>
+  </div>
+
+  <main class="main">
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">สมาชิกทั้งหมด</div>
+        <div class="stat-num">—</div>
+        <div class="stat-sub">คน</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ปีที่ก่อตั้ง</div>
+        <div class="stat-num">——</div>
+        <div class="stat-sub">พ.ศ.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">เอกสารในระบบ</div>
+        <div class="stat-num">—</div>
+        <div class="stat-sub">ฉบับ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">กิจกรรมปีนี้</div>
+        <div class="stat-num">—</div>
+        <div class="stat-sub">รายการ</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-header">
+        <div class="section-title">หมวดข้อมูลหลัก</div>
+      </div>
+      <div class="portal-grid">
+        <a class="pcard" href="documents.html" style="animation-delay:.05s">
+          <div class="pcard-icon" style="background:#faeeda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>เอกสาร &amp; ระเบียบ</h3>
+          <p>ข้อบังคับ ระเบียบภายใน คู่มือ แบบฟอร์ม และมติสำคัญ</p>
+          <span class="badge badge-mem">Member</span>
+        </a>
+        <a class="pcard" href="members.html" style="animation-delay:.1s">
+          <div class="pcard-icon" style="background:#eeedfe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>สมาชิก &amp; โครงสร้าง</h3>
+          <p>รายชื่อสมาชิก คณะกรรมการ และโครงสร้างองค์กร</p>
+          <span class="badge badge-mem">Member</span>
+        </a>
+        <a class="pcard" href="building.html" style="animation-delay:.15s">
+          <div class="pcard-icon" style="background:#faeeda">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3>ทรัพย์สิน &amp; อาคาร</h3>
+          <p>ผังอาคาร ระบบไฟฟ้า-น้ำ ครุภัณฑ์ และซ่อมบำรุง</p>
+          <span class="badge badge-mem" style="margin-right:4px">Member</span>
+          <span class="badge badge-exec">Exec</span>
+        </a>
+        <a class="pcard" href="news.html" style="animation-delay:.2s">
+          <div class="pcard-icon" style="background:#e1f5ee">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>ข่าวสาร &amp; สื่อ</h3>
+          <p>ข่าวภายใน สื่อประชาสัมพันธ์ ปฏิทิน และ Hub ระบบ</p>
+          <span class="badge badge-mem">Member</span>
+        </a>
+        <a class="pcard" href="documents.html" style="animation-delay:.25s">
+          <div class="pcard-icon" style="background:#faece7">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#993C1D" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <h3>รายงาน &amp; บริหาร</h3>
+          <p>รายงานประชุม การเงิน โครงการ สรุปผู้บริหาร</p>
+          <span class="badge badge-exec">Exec</span>
+        </a>
+        <a class="pcard" href="landing_pungthao.html#history" style="animation-delay:.3s">
+          <div class="pcard-icon" style="background:#e1f5ee">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3>ประวัติ &amp; อัตลักษณ์</h3>
+          <p>ประวัติสมาคม ศาลเจ้า บุคคลสำคัญ Timeline และภาพเก่า</p>
+          <span class="badge badge-pub">Public</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">ข่าวสารล่าสุด <a href="news.html">ดูทั้งหมด →</a></div>
+        <div class="news-item">
+          <div class="news-dot" style="background:#1D9E75"></div>
+          <div><div class="news-title">ประกาศนัดประชุมสามัญประจำปี 2568</div><div class="news-date">5 เม.ย. 2568</div></div>
+        </div>
+        <div class="news-item">
+          <div class="news-dot" style="background:#BA7517"></div>
+          <div><div class="news-title">กำหนดการงานไหว้เจ้าประจำปี</div><div class="news-date">28 มี.ค. 2568</div></div>
+        </div>
+        <div class="news-item">
+          <div class="news-dot" style="background:#c2606f"></div>
+          <div><div class="news-title">อัปโหลดรายงานการประชุมกรรมการ ครั้งที่ 2/2568</div><div class="news-date">15 มี.ค. 2568</div></div>
+        </div>
+        <div class="news-item">
+          <div class="news-dot" style="background:#b4b2a9"></div>
+          <div><div class="news-title">ระเบียบการใช้พื้นที่ศาลเจ้าฉบับปรับปรุง</div><div class="news-date">2 มี.ค. 2568</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">ลิงก์ด่วน</div>
+        <div class="quick-links">
+          <a class="qlink" href="documents.html">
+            <div class="qlink-left"><div class="qlink-dot" style="background:#BA7517"></div><span>คลังเอกสาร</span></div>
+            <span class="qlink-arr">→</span>
+          </a>
+          <a class="qlink" href="members.html">
+            <div class="qlink-left"><div class="qlink-dot" style="background:#534AB7"></div><span>รายชื่อสมาชิก</span></div>
+            <span class="qlink-arr">→</span>
+          </a>
+          <a class="qlink" href="building.html">
+            <div class="qlink-left"><div class="qlink-dot" style="background:#BA7517"></div><span>ผังอาคาร</span></div>
+            <span class="qlink-arr">→</span>
+          </a>
+          <a class="qlink" href="news.html">
+            <div class="qlink-left"><div class="qlink-dot" style="background:#1D9E75"></div><span>ข่าวสารและกิจกรรม</span></div>
+            <span class="qlink-arr">→</span>
+          </a>
+          <a class="qlink" href="building.html">
+            <div class="qlink-left"><div class="qlink-dot" style="background:#c2606f"></div><span>ระบบดูแลทรัพย์สิน</span></div>
+            <span class="qlink-arr">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-text"><strong>สมาคมปึงเถ่ากงม่าขอนแก่น</strong> — ระบบสารสนเทศภายในสมาคม</div>
+    <div class="footer-text">© พ.ศ. ——</div>
+  </footer>
+
+</div>
+</body>
+</html>

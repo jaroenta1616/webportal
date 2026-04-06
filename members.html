@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>สมาชิก &amp; โครงสร้าง — สมาคมปึงเถ่ากงม่าขอนแก่น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Noto+Serif+Thai:wght@300;400;500&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="theme.css"/>
+<style>
+.tab-bar{display:flex;gap:4px;border-bottom:1px solid var(--rose-100);margin-bottom:20px;}
+.tab{padding:10px 20px;font-size:13px;color:var(--text-soft);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;transition:color .15s;font-family:'Noto Sans Thai',sans-serif;}
+.tab:hover{color:var(--text-mid);}
+.tab.active{color:var(--rose-700);border-bottom-color:var(--rose-500);font-weight:500;}
+
+.board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px;}
+.board-card{
+  background:var(--white);border:1px solid rgba(211,160,170,0.2);border-radius:14px;
+  padding:20px 16px;text-align:center;box-shadow:var(--shadow-sm);
+  animation:fadeUp .5s ease both;
+}
+.board-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--rose-200);color:var(--rose-800);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:500;margin:0 auto 10px;border:2px solid var(--rose-100);
+}
+.board-name{font-size:13px;font-weight:500;color:var(--text-dark);margin-bottom:3px;}
+.board-role{font-size:11px;color:var(--text-soft);}
+
+.search-bar{display:flex;gap:10px;margin-bottom:16px;}
+.search-input{flex:1;padding:10px 16px;background:var(--white);border:1px solid var(--rose-200);border-radius:999px;font-size:13px;font-family:'Noto Sans Thai',sans-serif;color:var(--text-dark);outline:none;transition:border-color .15s;}
+.search-input:focus{border-color:var(--rose-400);}
+.search-input::placeholder{color:var(--text-soft);}
+
+.member-table-wrap{background:var(--white);border:1px solid rgba(211,160,170,0.2);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);animation:fadeUp .5s ease both;}
+
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;}
+
+#pane-board{display:block;}
+#pane-members{display:none;}
+
+@media(max-width:900px){.board-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.board-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <a class="brand" href="landing_pungthao.html">
+      <div class="logo-ring"><img src="logo.svg" alt="โลโก้สมาคม"/></div>
+      <div class="brand-text"><div class="name">สมาคมปึงเถ่ากงม่าขอนแก่น</div><div class="sub">ระบบสารสนเทศภายในสมาคม</div></div>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-link" href="dashboard.html">หน้าหลัก</a>
+      <a class="nav-link" href="documents.html">เอกสาร</a>
+      <a class="nav-link active" href="members.html">สมาชิก</a>
+      <a class="nav-link" href="building.html">อาคาร</a>
+      <a class="nav-link" href="news.html">ข่าวสาร</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="user-chip"><div class="user-avatar">กม</div><span>กรรมการสมาคม</span></div>
+      <a class="btn-topbar-logout" href="landing_pungthao.html">ออกจากระบบ</a>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="eyebrow">หมวดข้อมูล</div>
+    <h1>สมาชิก &amp; โครงสร้างองค์กร</h1>
+    <p>รายชื่อคณะกรรมการ สมาชิก และโครงสร้างการบริหารสมาคม</p>
+  </div>
+
+  <main class="main">
+    <div class="tab-bar">
+      <button class="tab active" onclick="showPane('board',this)">คณะกรรมการชุดปัจจุบัน</button>
+      <button class="tab" onclick="showPane('members',this)">รายชื่อสมาชิก</button>
+    </div>
+
+    <!-- BOARD PANE -->
+    <div id="pane-board">
+      <div class="section-header">
+        <div class="section-title">คณะกรรมการบริหาร ชุดที่ ——</div>
+        <span class="badge badge-pub">Public</span>
+      </div>
+      <div class="board-grid">
+        <div class="board-card" style="animation-delay:.05s">
+          <div class="board-avatar">นป</div>
+          <div class="board-name">——————————</div>
+          <div class="board-role">นายกสมาคม</div>
+        </div>
+        <div class="board-card" style="animation-delay:.1s">
+          <div class="board-avatar">อน</div>
+          <div class="board-name">——————————</div>
+          <div class="board-role">อุปนายกสมาคม</div>
+        </div>
+        <div class="board-card" style="animation-delay:.15s">
+          <div class="board-avatar">เล</div>
+          <div class="board-name">——————————</div>
+          <div class="board-role">เลขาธิการ</div>
+        </div>
+        <div class="board-card" style="animation-delay:.2s">
+          <div class="board-avatar">เจ</div>
+          <div class="board-name">——————————</div>
+          <div class="board-role">เจ้าหน้าที่การเงิน</div>
+        </div>
+        <div class="board-card" style="animation-delay:.25s">
+          <div class="board-avatar">กร</div>
+          <div class="board-name">——————————</div>
+          <div class="board-role">กรรมการ</div>
+        </div>
+        <div class="board-card" style="animation-delay:.3s">
+          <div class="board-avatar">กร</div>
+          <div class="board-name">——————————</div>
+          <div class="board-role">กรรมการ</div>
+        </div>
+        <div class="board-card" style="animation-delay:.35s">
+          <div class="board-avatar">กร</div>
+          <div class="board-name">——————————</div>
+          <div class="board-role">กรรมการ</div>
+        </div>
+        <div class="board-card" style="animation-delay:.4s">
+          <div class="board-avatar">กร</div>
+          <div class="board-name">——————————</div>
+          <div class="board-role">กรรมการ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMBERS PANE -->
+    <div id="pane-members">
+      <div class="search-bar">
+        <input class="search-input" type="text" placeholder="ค้นหาชื่อสมาชิก..."/>
+        <button class="btn-primary" style="padding:10px 20px;font-size:13px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          ค้นหา
+        </button>
+      </div>
+      <div class="member-table-wrap">
+        <table class="rose-table">
+          <thead>
+            <tr>
+              <th>ลำดับ</th>
+              <th>ชื่อ-นามสกุล</th>
+              <th>ประเภทสมาชิก</th>
+              <th>สถานะ</th>
+              <th>ปีที่เข้าร่วม</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>——————————</td><td>สมาชิกสามัญ</td><td><span class="status-dot" style="background:#1D9E75"></span>ปัจจุบัน</td><td>พ.ศ. ——</td></tr>
+            <tr><td>2</td><td>——————————</td><td>สมาชิกสามัญ</td><td><span class="status-dot" style="background:#1D9E75"></span>ปัจจุบัน</td><td>พ.ศ. ——</td></tr>
+            <tr><td>3</td><td>——————————</td><td>สมาชิกกิตติมศักดิ์</td><td><span class="status-dot" style="background:#BA7517"></span>กิตติมศักดิ์</td><td>พ.ศ. ——</td></tr>
+            <tr><td>4</td><td>——————————</td><td>สมาชิกสามัญ</td><td><span class="status-dot" style="background:#1D9E75"></span>ปัจจุบัน</td><td>พ.ศ. ——</td></tr>
+            <tr><td>5</td><td>——————————</td><td>สมาชิกสามัญ</td><td><span class="status-dot" style="background:#b4b2a9"></span>พ้นสภาพ</td><td>พ.ศ. ——</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-text"><strong>สมาคมปึงเถ่ากงม่าขอนแก่น</strong> — สมาชิกและโครงสร้าง</div>
+    <div class="footer-text">© พ.ศ. ——</div>
+  </footer>
+</div>
+<script>
+function showPane(name,btn){
+  document.getElementById('pane-board').style.display=name==='board'?'block':'none';
+  document.getElementById('pane-members').style.display=name==='members'?'block':'none';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ทรัพย์สิน &amp; อาคาร — สมาคมปึงเถ่ากงม่าขอนแก่น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Noto+Serif+Thai:wght@300;400;500&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="theme.css"/>
+<style>
+.tab-bar{display:flex;gap:4px;border-bottom:1px solid var(--rose-100);margin-bottom:20px;}
+.tab{padding:10px 20px;font-size:13px;color:var(--text-soft);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;transition:color .15s;font-family:'Noto Sans Thai',sans-serif;}
+.tab:hover{color:var(--text-mid);}
+.tab.active{color:var(--rose-700);border-bottom-color:var(--rose-500);font-weight:500;}
+.pane{display:none;}
+.pane.active{display:block;}
+
+.map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.map-card{
+  background:var(--white);border:1px solid rgba(211,160,170,0.2);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .2s,box-shadow .2s;
+  animation:fadeUp .5s ease both;
+}
+.map-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.map-preview{
+  height:140px;background:var(--rose-50);border-bottom:1px solid var(--rose-100);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.map-preview svg{width:56px;height:56px;opacity:.15;}
+.map-preview .map-label{
+  position:absolute;bottom:10px;right:10px;
+  background:rgba(255,255,255,0.85);border:1px solid var(--rose-200);
+  border-radius:6px;padding:3px 8px;font-size:10px;color:var(--text-mid);
+}
+.map-info{padding:14px 16px;}
+.map-title{font-size:13px;font-weight:500;color:var(--text-dark);margin-bottom:4px;}
+.map-meta{font-size:11px;color:var(--text-soft);}
+.map-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+
+.asset-table-wrap{background:var(--white);border:1px solid rgba(211,160,170,0.2);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
+
+.system-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.sys-card{
+  background:var(--white);border:1px solid rgba(211,160,170,0.2);border-radius:14px;padding:20px;
+  box-shadow:var(--shadow-sm);animation:fadeUp .5s ease both;
+}
+.sys-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.sys-icon svg{width:20px;height:20px;}
+.sys-title{font-size:13px;font-weight:500;color:var(--text-dark);margin-bottom:4px;}
+.sys-desc{font-size:12px;color:var(--text-mid);line-height:1.7;}
+.sys-status{display:inline-flex;align-items:center;gap:5px;font-size:11px;margin-top:10px;}
+.sys-dot{width:7px;height:7px;border-radius:50%;}
+
+@media(max-width:800px){.map-grid,.system-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <a class="brand" href="landing_pungthao.html">
+      <div class="logo-ring"><img src="logo.svg" alt="โลโก้สมาคม"/></div>
+      <div class="brand-text"><div class="name">สมาคมปึงเถ่ากงม่าขอนแก่น</div><div class="sub">ระบบสารสนเทศภายในสมาคม</div></div>
+    </a>
+    <nav class="topbar-nav">
+      <a class="nav-link" href="dashboard.html">หน้าหลัก</a>
+      <a class="nav-link" href="documents.html">เอกสาร</a>
+      <a class="nav-link" href="members.html">สมาชิก</a>
+      <a class="nav-link active" href="building.html">อาคาร</a>
+      <a class="nav-link" href="news.html">ข่าวสาร</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="user-chip"><div class="user-avatar">กม</div><span>กรรมการสมาคม</span></div>
+      <a class="btn-topbar-logout" href="landing_pungthao.html">ออกจากระบบ</a>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <div class="eyebrow">หมวดข้อมูล</div>
+    <h1>ทรัพย์สิน &amp; อาคาร</h1>
+    <p>ผังอาคาร ระบบสาธารณูปโภค ข้อมูลครุภัณฑ์ และประวัติซ่อมบำรุง</p>
+  </div>
+
+  <main class="main">
+    <div class="tab-bar">
+      <button class="tab active" onclick="showTab('plans',this)">ผังอาคาร</button>
+      <button class="tab" onclick="showTab('systems',this)">ระบบอาคาร</button>
+      <button class="tab" onclick="showTab('assets',this)">ครุภัณฑ์ <span class="badge badge-exec" style="font-size:10px;padding:2px 7px;">Exec</span></button>
+      <button class="tab" onclick="showTab('maintenance',this)">ซ่อมบำรุง <span class="badge badge-exec" style="font-size:10px;padding:2px 7px;">Exec</span></button>
+    </div>
+
+    <!-- PLANS -->
+    <div id="pane-plans" class="pane active">
+      <div class="section-header">
+        <div class="section-title">ผังอาคารและพื้นที่</div>
+        <span class="badge badge-mem">Member</span>
+      </div>
+      <div class="map-grid">
+        <div class="map-card" style="animation-delay:.05s">
+          <div class="map-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c2606f" stroke-width="0.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+            <div class="map-label">PDF · — หน้า</div>
+          </div>
+          <div class="map-info">
+            <div class="map-title">ผังอาคารอเนกประสงค์ ชั้น 1</div>
+            <div class="map-meta">อัปเดต: — / — / ——</div>
+            <div class="map-footer">
+              <span class="badge badge-mem">Member</span>
+              <button class="btn-secondary" style="padding:5px 14px;font-size:12px;">ดูผัง →</button>
+            </div>
+          </div>
+        </div>
+        <div class="map-card" style="animation-delay:.1s">
+          <div class="map-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c2606f" stroke-width="0.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+            <div class="map-label">PDF · — หน้า</div>
+          </div>
+          <div class="map-info">
+            <div class="map-title">ผังอาคารอเนกประสงค์ ชั้น 2</div>
+            <div class="map-meta">อัปเดต: — / — / ——</div>
+            <div class="map-footer">
+              <span class="badge badge-mem">Member</span>
+              <button class="btn-secondary" style="padding:5px 14px;font-size:12px;">ดูผัง →</button>
+            </div>
+          </div>
+        </div>
+        <div class="map-card" style="animation-delay:.15s">
+          <div class="map-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c2606f" stroke-width="0.8"><rect x="2" y="6" width="20" height="16" rx="1"/><path d="M2 12h20M8 6V2M16 6V2"/></svg>
+            <div class="map-label">PDF · — หน้า</div>
+          </div>
+          <div class="map-info">
+            <div class="map-title">ผังศาลเจ้าปึงเถ่ากงม่า</div>
+            <div class="map-meta">อัปเดต: — / — / ——</div>
+            <div class="map-footer">
+              <span class="badge badge-mem">Member</span>
+              <button class="btn-secondary" style="padding:5px 14px;font-size:12px;">ดูผัง →</button>
+            </div>
+          </div>
+        </div>
+        <div class="map-card" style="animation-delay:.2s">
+          <div class="map-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c2606f" stroke-width="0.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <div class="map-label">PDF · — หน้า</div>
+          </div>
+          <div class="map-info">
+            <div class="map-title">ผังพื้นที่โดยรวมของสมาคม</div>
+            <div class="map-meta">อัปเดต: — / — / ——</div>
+            <div class="map-footer">
+              <span class="badge badge-mem">Member</span>
+              <button class="btn-secondary" style="padding:5px 14px;font-size:12px;">ดูผัง →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYSTEMS -->
+    <div id="pane-systems" class="pane">
+      <div class="section-header">
+        <div class="section-title">ระบบสาธารณูปโภคอาคาร</div>
+        <span class="badge badge-mem">Member</span>
+      </div>
+      <div class="system-grid">
+        <div class="sys-card" style="animation-delay:.05s">
+          <div class="sys-icon" style="background:#faeeda"><svg viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="sys-title">ระบบไฟฟ้า</div>
+          <div class="sys-desc">ผังสายไฟ ตู้ควบคุม และจุดเชื่อมต่อภายในอาคาร</div>
+          <div class="sys-status"><div class="sys-dot" style="background:#1D9E75"></div><span style="font-size:11px;color:var(--text-mid)">มีไฟล์ผัง — ฉบับ</span></div>
+          <div style="margin-top:10px"><button class="btn-secondary" style="padding:5px 14px;font-size:12px;">ดูผังระบบ →</button></div>
+        </div>
+        <div class="sys-card" style="animation-delay:.1s">
+          <div class="sys-icon" style="background:#e1f5ee"><svg viewBox="0 0 24 24" fill="none" stroke="#085041" stroke-width="1.5"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
+          <div class="sys-title">ระบบน้ำ</div>
+          <div class="sys-desc">ผังท่อน้ำประปา ถังเก็บน้ำ และระบบระบายน้ำ</div>
+          <div class="sys-status"><div class="sys-dot" style="background:#1D9E75"></div><span style="font-size:11px;color:var(--text-mid)">มีไฟล์ผัง — ฉบับ</span></div>
+          <div style="margin-top:10px"><button class="btn-secondary" style="padding:5px 14px;font-size:12px;">ดูผังระบบ →</button></div>
+        </div>
+        <div class="sys-card" style="animation-delay:.15s">
+          <div class="sys-icon" style="background:#eeedfe"><svg viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.5 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.41 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.4a16 16 0 0 0 5.5 5.5l.79-.79a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg></div>
+          <div class="sys-title">ระบบสื่อสาร</div>
+          <div class="sys-desc">ผังสายโทรศัพท์ อินเทอร์เน็ต และกล้องวงจรปิด</div>
+          <div class="sys-status"><div class="sys-dot" style="background:#BA7517"></div><span style="font-size:11px;color:var(--text-mid)">รอเพิ่มข้อมูล</span></div>
+          <div style="margin-top:10px"><button class="btn-secondary" style="padding:5px 14px;font-size:12px;">ดูผังระบบ →</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASSETS -->
+    <div id="pane-assets" class="pane">
+      <div class="section-header">
+        <div class="section-title">ข้อมูลครุภัณฑ์และทรัพย์สิน</div>
+        <span class="badge badge-exec">Exec</span>
+      </div>
+      <div class="asset-table-wrap">
+        <table class="rose-table">
+          <thead><tr><th>รหัส</th><th>รายการ</th><th>ตำแหน่งที่ตั้ง</th><th>สภาพ</th><th>วันที่รับมา</th></tr></thead>
+          <tbody>
+            <tr><td>A-001</td><td>——————————</td><td>อาคารหลัก ชั้น 1</td><td><span class="status-dot" style="background:#1D9E75;width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;"></span>ดี</td><td>— / — / ——</td></tr>
+            <tr><td>A-002</td><td>——————————</td><td>อาคารหลัก ชั้น 2</td><td><span class="status-dot" style="background:#BA7517;width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;"></span>ซ่อมบำรุง</td><td>— / — / ——</td></tr>
+            <tr><td>A-003</td><td>——————————</td><td>ศาลเจ้า</td><td><span class="status-dot" style="background:#1D9E75;width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;"></span>ดี</td><td>— / — / ——</td></tr>
+            <tr><td>A-004</td><td>——————————</td><td>ห้องประชุม</td><td><span class="status-dot" style="background:#1D9E75;width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;"></span>ดี</td><td>— / — / ——</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MAINTENANCE -->
+    <div id="pane-maintenance" class="pane">
+      <div class="section-header">
+        <div class="section-title">ประวัติการซ่อมบำรุง</div>
+        <span class="badge badge-exec">Exec</span>
+      </div>
+      <div class="asset-table-wrap">
+        <table class="rose-table">
+          <thead><tr><th>วันที่</th><th>รายการ</th><th>สถานที่</th><th>ผู้รับผิดชอบ</th><th>สถานะ</th></tr></thead>
+          <tbody>
+            <tr><td>— / — / ——</td><td>——————————</td><td>อาคารหลัก</td><td>——————</td><td><span style="background:#e1f5ee;color:#085041;padding:2px 8px;border-radius:999px;font-size:11px;">เสร็จแล้ว</span></td></tr>
+            <tr><td>— / — / ——</td><td>——————————</td><td>ศาลเจ้า</td><td>——————</td><td><span style="background:#faeeda;color:#633806;padding:2px 8px;border-radius:999px;font-size:11px;">กำลังดำเนินการ</span></td></tr>
+            <tr><td>— / — / ——</td><td>——————————</td><td>ห้องประชุม</td><td>——————</td><td><span style="background:#e1f5ee;color:#085041;padding:2px 8px;border-radius:999px;font-size:11px;">เสร็จแล้ว</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-text"><strong>สมาคมปึงเถ่ากงม่าขอนแก่น</strong> — ทรัพย์สินและอาคาร</div>
+    <div class="footer-text">© พ.ศ. ——</div>
+  </footer>
+</div>
+<script>
+function showTab(name,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pane-'+name).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

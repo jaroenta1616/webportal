@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>เข้าสู่ระบบ — สมาคมปึงเถ่ากงม่าขอนแก่น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Noto+Serif+Thai:wght@300;400;500&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --rose-50:#fdf6f7;--rose-100:#f9eaed;--rose-200:#f0cdd3;--rose-300:#e3a8b2;
+  --rose-400:#d4818f;--rose-500:#c2606f;--rose-600:#a84858;--rose-700:#8c3847;
+  --rose-800:#6e2a36;--rose-900:#4f1d26;
+  --white:#ffffff;--text-dark:#3a1e24;--text-mid:#7a4a54;--text-soft:#a87880;
+  --shadow-sm:0 2px 8px rgba(162,72,88,0.08);--shadow-md:0 8px 32px rgba(162,72,88,0.12);
+  --shadow-lg:0 24px 64px rgba(162,72,88,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:'Noto Sans Thai',sans-serif;
+  background-color:var(--rose-100);
+  color:var(--text-dark);
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  position:relative;overflow-x:hidden;
+}
+body::before {
+  content:'';position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,0.35) 0%,transparent 50%),
+    radial-gradient(circle at 80% 80%,rgba(196,128,143,0.15) 0%,transparent 50%);
+  pointer-events:none;z-index:0;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* topbar */
+.topbar {
+  position:relative;z-index:10;
+  background:rgba(253,246,247,0.88);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(211,160,170,0.3);
+  padding:0 40px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;}
+.logo-ring{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--rose-300);background:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;box-shadow:var(--shadow-sm);}
+.logo-ring img{width:100%;height:100%;object-fit:contain;}
+.logo-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.logo-ph svg{width:18px;height:18px;opacity:0.3;}
+.brand-text .name{font-family:'Noto Serif Thai',serif;font-size:14px;font-weight:500;color:var(--text-dark);line-height:1.2;}
+.brand-text .sub{font-size:11px;color:var(--text-soft);margin-top:1px;}
+.back-link{font-size:13px;color:var(--text-mid);text-decoration:none;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;transition:background 0.15s;}
+.back-link:hover{background:rgba(211,160,170,0.2);}
+
+/* center layout */
+.center-wrap{
+  flex:1;position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 20px;
+}
+
+/* login card */
+.login-card {
+  background:var(--white);
+  border:1px solid rgba(211,160,170,0.25);
+  border-radius:24px;
+  box-shadow:var(--shadow-lg);
+  padding:40px 40px 36px;
+  width:100%;max-width:420px;
+  animation:fadeUp 0.6s ease both;
+}
+.login-logo{
+  width:72px;height:72px;border-radius:50%;
+  border:1.5px solid var(--rose-200);background:var(--rose-50);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 20px;box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.login-logo img{width:100%;height:100%;object-fit:contain;}
+.login-logo-ph{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.login-logo-ph svg{width:24px;height:24px;opacity:0.2;}
+.login-logo-ph span{font-size:8px;color:var(--text-soft);}
+.login-card h2{font-family:'Noto Serif Thai',serif;font-size:18px;font-weight:500;color:var(--text-dark);text-align:center;margin-bottom:4px;}
+.login-card .sub{font-size:12px;color:var(--text-soft);text-align:center;margin-bottom:28px;}
+
+/* form */
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-size:12px;font-weight:500;color:var(--text-mid);margin-bottom:6px;}
+.form-input{
+  width:100%;padding:11px 14px;
+  background:var(--rose-50);border:1px solid var(--rose-200);border-radius:10px;
+  font-size:14px;font-family:'Noto Sans Thai',sans-serif;color:var(--text-dark);
+  outline:none;transition:border-color 0.15s,background 0.15s;
+}
+.form-input:focus{border-color:var(--rose-400);background:var(--white);}
+.form-input::placeholder{color:var(--text-soft);}
+
+.input-wrap{position:relative;}
+.input-wrap .form-input{padding-right:42px;}
+.toggle-pw{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;color:var(--text-soft);padding:4px;
+  transition:color 0.15s;
+}
+.toggle-pw:hover{color:var(--text-mid);}
+.toggle-pw svg{width:16px;height:16px;}
+
+.form-hint{display:flex;justify-content:flex-end;margin-top:6px;}
+.form-hint a{font-size:11px;color:var(--text-soft);text-decoration:none;}
+.form-hint a:hover{color:var(--rose-600);}
+
+.role-select{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;
+}
+.role-option{
+  border:1px solid var(--rose-200);border-radius:10px;padding:10px 12px;
+  cursor:pointer;transition:border-color 0.15s,background 0.15s;
+  display:flex;align-items:center;gap:8px;
+}
+.role-option:hover{background:var(--rose-50);}
+.role-option.selected{border-color:var(--rose-500);background:var(--rose-50);}
+.role-option input[type=radio]{display:none;}
+.role-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.role-label{font-size:12px;color:var(--text-mid);font-weight:500;}
+
+.btn-submit{
+  width:100%;padding:13px;
+  background:var(--rose-700);color:var(--white);
+  border:none;border-radius:999px;
+  font-size:14px;font-family:'Noto Sans Thai',sans-serif;font-weight:500;
+  cursor:pointer;transition:background 0.2s,transform 0.15s;
+  box-shadow:0 4px 16px rgba(140,56,71,0.28);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:4px;
+}
+.btn-submit:hover{background:var(--rose-800);transform:translateY(-1px);}
+.btn-submit svg{width:15px;height:15px;}
+
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text-soft);font-size:11px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--rose-100);}
+
+.login-footer{text-align:center;margin-top:16px;font-size:12px;color:var(--text-soft);}
+
+/* footer */
+.page-footer{
+  position:relative;z-index:1;
+  background:var(--white);border-top:1px solid rgba(211,160,170,0.2);
+  padding:14px 40px;display:flex;align-items:center;justify-content:space-between;
+}
+.page-footer span{font-size:11px;color:var(--text-soft);}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="landing_pungthao.html">
+    <div class="logo-ring">
+      <img src="logo.svg" alt="โลโก้สมาคม"/>
+    </div>
+    <div class="brand-text">
+      <div class="name">สมาคมปึงเถ่ากงม่าขอนแก่น</div>
+      <div class="sub">ระบบสารสนเทศภายในสมาคม</div>
+    </div>
+  </a>
+  <a class="back-link" href="landing_pungthao.html">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    กลับหน้าหลัก
+  </a>
+</header>
+
+<div class="center-wrap">
+  <div class="login-card">
+
+    <div class="login-logo">
+      <img src="logo.svg" alt="โลโก้สมาคม"/>
+    </div>
+
+    <h2>เข้าสู่ระบบสมาชิก</h2>
+    <p class="sub">สำหรับสมาชิกและกรรมการสมาคมเท่านั้น</p>
+
+    <div class="form-group">
+      <label class="form-label">ชื่อผู้ใช้ / อีเมล</label>
+      <input class="form-input" type="text" placeholder="กรอกชื่อผู้ใช้หรืออีเมล"/>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">รหัสผ่าน</label>
+      <div class="input-wrap">
+        <input class="form-input" type="password" id="pw" placeholder="กรอกรหัสผ่าน"/>
+        <button class="toggle-pw" onclick="togglePw()" type="button">
+          <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="form-hint"><a href="landing_pungthao.html">ลืมรหัสผ่าน?</a></div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <label class="form-label">ประเภทผู้ใช้</label>
+      <div class="role-select">
+        <label class="role-option selected" id="role-mem" onclick="selectRole('mem')">
+          <input type="radio" name="role" value="member" checked/>
+          <div class="role-dot" style="background:#BA7517"></div>
+          <span class="role-label">สมาชิก</span>
+        </label>
+        <label class="role-option" id="role-exec" onclick="selectRole('exec')">
+          <input type="radio" name="role" value="exec"/>
+          <div class="role-dot" style="background:#8c3847"></div>
+          <span class="role-label">กรรมการ / Admin</span>
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-submit" onclick="doLogin()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      เข้าสู่ระบบ
+    </button>
+
+    <div class="login-footer">
+      หากมีปัญหาการเข้าระบบ กรุณาติดต่อผู้ดูแลระบบ
+    </div>
+  </div>
+</div>
+
+<footer class="page-footer">
+  <span>© สมาคมปึงเถ่ากงม่าขอนแก่น</span>
+  <span>ระบบสารสนเทศภายในสมาคม</span>
+</footer>
+
+<script>
+function togglePw(){
+  const pw=document.getElementById('pw');
+  pw.type=pw.type==='password'?'text':'password';
+}
+function selectRole(r){
+  document.getElementById('role-mem').classList.toggle('selected',r==='mem');
+  document.getElementById('role-exec').classList.toggle('selected',r==='exec');
+}
+function doLogin(){
+  window.location.href='dashboard.html';
+}
+</script>
+</body>
+</html>

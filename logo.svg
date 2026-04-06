@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="โลโก้สมาคมปึงเถ่ากงม่าขอนแก่น">
+  <rect width="800" height="800" fill="#000000"/>
+  <defs>
+    <path id="topArc" d="M 140 400 A 260 260 0 0 1 660 400" />
+    <path id="bottomArc" d="M 660 400 A 260 260 0 0 1 140 400" />
+    <g id="star6" fill="#b8831f">
+      <ellipse cx="0" cy="-34" rx="10" ry="34"/>
+      <ellipse cx="0" cy="34" rx="10" ry="34"/>
+      <ellipse cx="34" cy="0" rx="34" ry="10"/>
+      <ellipse cx="-34" cy="0" rx="34" ry="10"/>
+      <ellipse transform="rotate(45)" cx="0" cy="-24" rx="8" ry="24"/>
+      <ellipse transform="rotate(45)" cx="0" cy="24" rx="8" ry="24"/>
+      <circle cx="0" cy="0" r="16" fill="#000"/>
+      <circle cx="0" cy="0" r="8" fill="#b8831f"/>
+    </g>
+  </defs>
+  <circle cx="400" cy="400" r="350" fill="none" stroke="#b8831f" stroke-width="12"/>
+  <circle cx="400" cy="400" r="260" fill="none" stroke="#b8831f" stroke-width="10"/>
+  <use href="#star6" transform="translate(145,400)"/>
+  <use href="#star6" transform="translate(655,400)"/>
+  <text fill="#b8831f" font-size="48" font-weight="700" font-family="Tahoma, 'Noto Sans Thai', sans-serif" letter-spacing="1">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">สมาคมปึงเถ่ากงม่าขอนแก่น</textPath>
+  </text>
+  <text fill="#b8831f" font-size="60" font-weight="700" font-family="serif" letter-spacing="3">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">管理媽公頭本境</textPath>
+  </text>
+  <text x="400" y="495" fill="#b8831f" font-size="300" font-weight="700" text-anchor="middle" font-family="serif">公</text>
+</svg>
